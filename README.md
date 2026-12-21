@@ -1,5 +1,9 @@
 # Google Labs Pillowfort MCP Server
 
+![Codex playtests Neon Nine through Pillowfort MCP, fixes an off-target click that costs an attempt, and repeats the test](assets/neon-nine.gif)
+
+**Live playtest · Neon Nine** — Codex clicked outside the goal, asked Pillowfort to fix the lost attempt, then replayed the same click. The new build warned the player and kept the attempt count at one. [See the before and after checks](docs/verification.md#neon-nine). Captured from a real game with MCP screenshots, with captions added and waits shortened.
+
 [简体中文](README.zh-CN.md) · [Codex](docs/clients.md#codex) · [Claude Code](docs/clients.md#claude-code) · [Google Antigravity](docs/clients.md#google-antigravity) · [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) · [Tool reference](docs/tools.md)
 
 **Pillowfort MCP** connects Codex, Claude Code, Google Antigravity and other coding agents to [Google Labs Pillowfort](https://labs.google.com/pillowfort/), Google's game creation tool. Ask your agent to inspect a project, playtest a jump, capture a screenshot or draft a change before spending generation credits.

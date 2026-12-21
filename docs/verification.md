@@ -23,4 +23,20 @@ A fixture pass does not verify a production selector, account authorization, usa
 
 On macOS with Node 24.2 and Chrome, the strict build, formatting, ten automated tests and local package install passed. A fresh profile and the existing dedicated profile both reached the public about page and passed the read and screenshot smoke checks. Neither exposed authenticated Studio. No credits were consumed, no account project was changed and no publication was made.
 
-The installed Chrome extension, real account workflows, Linux and Windows execution, and other agent clients remain unverified. The CI matrix is configured for future runs.
+That run did not test authenticated workflows. The [cross-platform CI run](https://github.com/wasabimlgb/pillowfort-mcp/actions/runs/50725586534) subsequently passed on Ubuntu, macOS and Windows with Node.js 22 and 24. See the separate authenticated playtest below.
+
+## Neon Nine
+
+[Watch the playtest](../assets/neon-nine.gif) · Codex used the local stdio server in CDP mode to create a new penalty shootout in Google Labs Pillowfort. The GIF uses selected MCP screenshots. Captions identify the tools and preserve the observed counts. Timing is condensed. The account, project URL and browser profile are private.
+
+The following checks used a 1470 × 746 CSS pixel viewport. Coordinates apply only to this game at this size. Each run started from zero. Counts below come from `pillowfort_read` in the game frame.
+
+| Action | Original goals / attempts | After edit |
+| --- | --- | --- |
+| Shoot top left at (495, 284) | 1 / 1 | 1 / 1 |
+| Click outside the left post at (376, 319) | 1 / 2 | 1 / 1, amber frame and “AIM INSIDE” |
+| Shoot top right at (965, 281) | Not attempted | 2 / 2 |
+
+Codex paused the game, drafted the change with `pillowfort_edit_game` and submitted it with `pillowfort_click`. After generation, it restarted the game and repeated the input sequence with `pillowfort_pointer`. The warning cleared without changing the score. The final shot checked that the fix still allowed valid kicks.
+
+The initial Play action timed out even though the player opened. The generation status also reported a playable control while the Play button was disabled. Check screenshots and game state before retrying an action. This run covers one game and one edit. It does not verify publishing, deletion, every MCP client or the extension connection.

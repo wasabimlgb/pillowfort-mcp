@@ -1,5 +1,9 @@
 # Google Labs Pillowfort MCP 游戏开发服务器
 
+![Codex 通过 Pillowfort MCP 试玩 Neon Nine，发现门外点击会扣次数，提交修改并复测](assets/neon-nine.gif)
+
+**Neon Nine 真实试玩** · Codex 点击球门外侧，发现误扣了一次射门机会。Pillowfort 修改游戏后，Codex 在同一位置复测，游戏提示重新瞄准，尝试次数仍为 1。[查看前后对照](docs/verification.md#neon-nine)。动图由真实 MCP 截图剪辑，添加了字幕并缩短了等待时间。
+
 [English](README.md) · [Google Antigravity](docs/clients.md#google-antigravity) · [客户端配置](docs/clients.md) · [工具清单](docs/tools.md)
 
 这是非官方的本地 stdio MCP 服务，通过 Chrome 操作 Google Labs Pillowfort 的英文界面。需要 Node.js 22.14+、npm、桌面版 Chrome 和可访问 Pillowfort 的账号。尚未发布到 npm。
