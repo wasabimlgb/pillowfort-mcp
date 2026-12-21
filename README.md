@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml"><img src="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.14%2B-BCFA70?labelColor=17254B" alt="Node.js 22.14 or newer"></a>
-  <a href="docs/tools.md"><img src="https://img.shields.io/badge/MCP-local%20stdio-73EBD0?labelColor=17254B" alt="Local MCP over stdio"></a>
+  <a href="https://www.npmjs.com/package/pillowfort-mcp"><img src="https://img.shields.io/npm/v/pillowfort-mcp?labelColor=17254B&amp;color=BCFA70" alt="npm version"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.wasabimlgb%2Fpillowfort-mcp/versions/2.0.0"><img src="https://img.shields.io/badge/MCP%20Registry-listed-73EBD0?labelColor=17254B" alt="MCP Registry"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B7A9FF?labelColor=17254B" alt="MIT license"></a>
 </p>
 
@@ -30,7 +31,35 @@ In **Neon Nine**, clicking outside the left post cost a shot. Codex asked Pillow
 
 ## Quick start
 
-### 1. Try a draft without a Google account
+### Connect Codex with one command
+
+Install [Node.js 22.14+](package.json), npm and desktop Chrome. Run this command from any directory. On first use, npx downloads the pinned version from npm. No checkout or build is required.
+
+```sh
+codex mcp add pillowfort -- npx -y pillowfort-mcp@2.0.0 --read-only
+```
+
+This example starts in read-only mode. For another client, choose its setup below.
+
+| Client | Setup |
+| --- | --- |
+| [Codex](docs/clients.md#codex) | Used for the live playtest above |
+| [Claude Code](docs/clients.md#claude-code) | Register a local server with `claude mcp add` |
+| [Google Antigravity](docs/clients.md#google-antigravity) | Use `agy mcp add` or the desktop JSON configuration |
+| [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) | Add a JSON entry under `mcpServers` |
+| [VS Code](docs/clients.md#vs-code) | Add a local stdio entry under `servers` |
+
+Only Codex has been tested in a live game. See [Windows setup](docs/clients.md#windows-paths).
+
+### Send your first prompt
+
+Start a new agent session. Sign in directly in the Chrome window when it opens.
+
+> Call `pillowfort_open` and wait for me to sign in. Then use `pillowfort_list_projects` to list the visible game titles. Leave my projects unchanged.
+
+Seeing your game titles confirms the connection. If you see the public introduction instead, finish signing in to that Chrome profile and retry. **To play or edit**, remove `--read-only` from the client configuration and reconnect. Keep client approval enabled for writes.
+
+### Try a draft without a Google account
 
 Install Git, [Node.js 22.14+](package.json), npm and desktop Google Chrome. Run the following in a terminal.
 
@@ -42,33 +71,6 @@ npm run demo
 ```
 
 The [local demo](examples/demo.js) builds the server, lists a simulated project and drafts a double jump. Look for `Verified: no message sent.` It uses no Google account or generation credits. To skip the demo, replace the last command with `npm run build`.
-
-### 2. Connect one coding agent
-
-Start in **read-only mode**. For Codex, run these commands from the built repository in a POSIX shell.
-
-```sh
-codex mcp add pillowfort -- node "$PWD/index.js" --read-only
-codex mcp get pillowfort
-```
-
-| Client | Setup |
-| --- | --- |
-| [Codex](docs/clients.md#codex) | Used for the live playtest above |
-| [Claude Code](docs/clients.md#claude-code) | Register a local server with `claude mcp add` |
-| [Google Antigravity](docs/clients.md#google-antigravity) | Use `agy mcp add` or the desktop JSON configuration |
-| [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) | Add a JSON entry under `mcpServers` |
-| [VS Code](docs/clients.md#vs-code) | Add a local stdio entry under `servers` |
-
-Only Codex has been tested in a live game. On Windows, use an absolute script path as shown in the [client guide](docs/clients.md).
-
-### 3. Send your first prompt
-
-Start a new agent session. Sign in directly in the Chrome window when it opens.
-
-> Call `pillowfort_open` and wait for me to sign in. Then use `pillowfort_list_projects` to list the visible game titles. Leave my projects unchanged.
-
-Seeing your game titles confirms the connection. If you see the public introduction instead, finish signing in to that Chrome profile and retry. **To play or edit**, remove `--read-only` from the client configuration and reconnect. Keep client approval enabled for writes.
 
 ## What can I ask my agent to do?
 
@@ -105,7 +107,7 @@ With write access, yes. [Create and edit tools](src/server.ts) draft by default.
 
 ### Is this an official Google integration? Can I install it from npm?
 
-This is an independent [MIT-licensed](LICENSE) project. Use the [source installation](#quick-start). This repository has no official npm release. Check the source before running similarly named packages.
+This is an independent [MIT-licensed](LICENSE) project. The [npm package](https://www.npmjs.com/package/pillowfort-mcp) is `pillowfort-mcp`. The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.wasabimlgb%2Fpillowfort-mcp/versions/2.0.0) is `io.github.wasabimlgb/pillowfort-mcp`. Run `npx -y pillowfort-mcp@2.0.0 --version` to verify the installation. Expected output is `2.0.0`.
 
 ### How do I verify a build?
 

@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml"><img src="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml/badge.svg?branch=main" alt="main 分支持续集成状态"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.14%2B-BCFA70?labelColor=17254B" alt="Node.js 22.14 或更高版本"></a>
-  <a href="docs/tools.md"><img src="https://img.shields.io/badge/MCP-local%20stdio-73EBD0?labelColor=17254B" alt="本地 stdio MCP"></a>
+  <a href="https://www.npmjs.com/package/pillowfort-mcp"><img src="https://img.shields.io/npm/v/pillowfort-mcp?labelColor=17254B&amp;color=BCFA70" alt="npm version"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.wasabimlgb%2Fpillowfort-mcp/versions/2.0.0"><img src="https://img.shields.io/badge/MCP%20Registry-listed-73EBD0?labelColor=17254B" alt="MCP Registry"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B7A9FF?labelColor=17254B" alt="MIT 许可证"></a>
 </p>
 
@@ -30,7 +31,35 @@
 
 ## 快速开始
 
-### 1. 免登录体验游戏编辑
+### 一行命令接入 Codex
+
+安装 [Node.js 22.14+](package.json)、npm 和桌面版 Google Chrome 后，执行以下命令。首次使用时 npx 会从 npm 下载指定版本，无需克隆仓库。
+
+```sh
+codex mcp add pillowfort -- npx -y pillowfort-mcp@2.0.0 --read-only
+```
+
+默认示例启用只读模式。使用其他客户端时，选择下方对应的配置方式。
+
+| 客户端 | 接入方式 |
+| --- | --- |
+| [Codex](docs/clients.md#codex) | 上面的真实试玩使用了这个客户端 |
+| [Claude Code](docs/clients.md#claude-code) | 用 `claude mcp add` 注册本地服务器 |
+| [Google Antigravity](docs/clients.md#google-antigravity) | 使用 `agy mcp add` 或桌面端 JSON 配置 |
+| [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) | 在 `mcpServers` 下添加配置 |
+| [VS Code](docs/clients.md#vs-code) | 在 `servers` 下添加本地 stdio 服务 |
+
+除 Codex 外，表中其他客户端提供配置示例，尚未逐一实测。Windows 用户请参考[配置说明](docs/clients.md#windows-paths)。
+
+### 发送第一条提示词
+
+新开一个助手会话，发送下面这段话。Chrome 弹出后，直接在浏览器里登录。
+
+> 调用 `pillowfort_open` 打开首页，等我登录。收到确认后，用 `pillowfort_list_projects` 列出当前可见的游戏标题，不改动任何项目。
+
+看到自己的游戏标题就说明连接成功了。如果只看到产品介绍，请在该 Chrome 窗口中完成登录后重试。**需要试玩或编辑时**，从客户端配置中移除 `--read-only` 并重新连接。建议保留客户端对写操作的逐次审批。
+
+### 免登录体验游戏编辑
 
 安装 Git、[Node.js 22.14 或更高版本](package.json)、npm 和桌面版 Google Chrome，在终端运行以下命令。
 
@@ -42,33 +71,6 @@ npm run demo
 ```
 
 [本地演示](examples/demo.js)会构建服务，在模拟编辑器里列出项目并起草二段跳改动。看到 `Verified: no message sent.` 就表示验证通过。演示无需 Google 账号，也不消耗生成额度。想直接连接真实项目，可以把最后一条命令换成 `npm run build`。
-
-### 2. 选择一个编程助手
-
-建议从**只读模式**开始。以 Codex 为例，在项目根目录用 macOS 或 Linux 的终端运行以下命令。
-
-```sh
-codex mcp add pillowfort -- node "$PWD/index.js" --read-only
-codex mcp get pillowfort
-```
-
-| 客户端 | 接入方式 |
-| --- | --- |
-| [Codex](docs/clients.md#codex) | 上面的真实试玩使用了这个客户端 |
-| [Claude Code](docs/clients.md#claude-code) | 用 `claude mcp add` 注册本地服务器 |
-| [Google Antigravity](docs/clients.md#google-antigravity) | 使用 `agy mcp add` 或桌面端 JSON 配置 |
-| [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) | 在 `mcpServers` 下添加配置 |
-| [VS Code](docs/clients.md#vs-code) | 在 `servers` 下添加本地 stdio 服务 |
-
-除 Codex 外，表中其他客户端提供配置示例，尚未逐一实测。Windows 用户请参考[绝对路径写法](docs/clients.md#windows-paths)。
-
-### 3. 发送第一条提示词
-
-新开一个助手会话，发送下面这段话。Chrome 弹出后，直接在浏览器里登录。
-
-> 调用 `pillowfort_open` 打开首页，等我登录。收到确认后，用 `pillowfort_list_projects` 列出当前可见的游戏标题，不改动任何项目。
-
-看到自己的游戏标题就说明连接成功了。如果只看到产品介绍，请在该 Chrome 窗口中完成登录后重试。**需要试玩或编辑时**，从客户端配置中移除 `--read-only` 并重新连接。建议保留客户端对写操作的逐次审批。
 
 ## 能让助手做些什么？
 
@@ -105,7 +107,7 @@ codex mcp get pillowfort
 
 ### 这是 Google 官方服务吗？可以用 npm 安装吗？
 
-这是采用 [MIT 许可证](LICENSE)的独立开源项目。目前请[从源码安装](#快速开始)。本项目尚未发布 npm 包，请先核对同名软件包的来源。
+这是独立的 [MIT 开源项目](LICENSE)。[npm 包](https://www.npmjs.com/package/pillowfort-mcp)为 `pillowfort-mcp`，[官方 MCP Registry 条目](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.wasabimlgb%2Fpillowfort-mcp/versions/2.0.0)为 `io.github.wasabimlgb/pillowfort-mcp`。可运行 `npx -y pillowfort-mcp@2.0.0 --version` 验证安装，预期输出为 `2.0.0`。
 
 ### 如何验证安装和生成结果？
 
