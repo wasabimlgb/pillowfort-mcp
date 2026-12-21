@@ -43,3 +43,23 @@ Merge this entry into the existing MCP settings. Replace the script path. Some c
 ```
 
 Remove --read-only for editing. Append either --cdp or --extension to attach to Chrome. Restart the client connection after changes. Do not point two persistent clients at one profile concurrently. The CLI writes protocol messages to stdout. Running the server manually will wait for MCP input.
+
+## VS Code
+
+Merge the following into your user-profile `mcp.json` or workspace `.vscode/mcp.json`. VS Code uses the [`servers` configuration format](https://code.visualstudio.com/docs/agents/reference/mcp-configuration). Replace the script path with the full path to your built checkout.
+
+```json
+{
+  "servers": {
+    "pillowfort": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/pillowfort-mcp/index.js", "--read-only"]
+    }
+  }
+}
+```
+
+## Windows paths
+
+In PowerShell, run `(Resolve-Path .\index.js).Path` in the built repository. For CLI examples replace `"$PWD/index.js"` with the quoted path. In JSON, use forward slashes such as `"C:/Projects/pillowfort-mcp/index.js"` or escape each backslash.

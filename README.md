@@ -1,18 +1,38 @@
-# Google Labs Pillowfort MCP Server
+<p align="center"><img src="assets/banner.jpg" width="100%" alt="Pillowfort MCP · a pixel-art gamepad jumping across a mountain pass"></p>
 
-![Codex playtests Neon Nine through Pillowfort MCP, fixes an off-target click that costs an attempt, and repeats the test](assets/neon-nine.gif)
+<h1 align="center">Google Labs Pillowfort MCP Server</h1>
+<p align="center"><strong>Let your coding agent play the game, find a bug and replay the fix.</strong></p>
 
-**Live playtest · Neon Nine** — Codex clicked outside the goal, asked Pillowfort to fix the lost attempt, then replayed the same click. The new build warned the player and kept the attempt count at one. [See the before and after checks](docs/verification.md#neon-nine). Captured from a real game with MCP screenshots, with captions added and waits shortened.
+<p align="center">
+  <a href="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml"><img src="https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.14%2B-BCFA70?labelColor=17254B" alt="Node.js 22.14 or newer"></a>
+  <a href="docs/tools.md"><img src="https://img.shields.io/badge/MCP-local%20stdio-73EBD0?labelColor=17254B" alt="Local MCP over stdio"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B7A9FF?labelColor=17254B" alt="MIT license"></a>
+</p>
 
-[简体中文](README.zh-CN.md) · [Codex](docs/clients.md#codex) · [Claude Code](docs/clients.md#claude-code) · [Google Antigravity](docs/clients.md#google-antigravity) · [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) · [Tool reference](docs/tools.md)
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a>　 |　 <a href="#quick-start">Quick start</a> · <a href="docs/clients.md">Client setup</a> · <a href="docs/tools.md">Tools</a> · <a href="#faq">FAQ</a></p>
 
-**Pillowfort MCP** connects Codex, Claude Code, Google Antigravity and other coding agents to [Google Labs Pillowfort](https://labs.google.com/pillowfort/), Google's game creation tool. Ask your agent to inspect a project, playtest a jump, capture a screenshot or draft a change before spending generation credits.
+**Pillowfort MCP** is an unofficial Model Context Protocol server for [Google Labs Pillowfort](https://labs.google.com/pillowfort/). Use it with [Codex, Claude Code, Google Antigravity, Cursor or VS Code](docs/clients.md) to create and edit games, playtest them in Chrome and compare screenshots and scores. It runs locally with Playwright and uses the English Pillowfort interface.
 
-This unofficial [Model Context Protocol server](src/server.ts) runs locally over stdio. It uses Playwright to operate the English Chrome interface. You can try the demo without a Google account. Live projects require Pillowfort access.
+## Watch Codex catch a lost attempt
 
-## Try a game edit without signing in
+![Codex scores, clicks outside the goal, requests a fix and verifies that the same click no longer costs an attempt](assets/neon-nine.gif)
 
-Install Git, Node.js 22.14 or newer, npm and desktop Google Chrome. Run these commands in a terminal.
+In **Neon Nine**, clicking outside the left post cost a shot. Codex asked Pillowfort to warn the player instead, restarted the game and replayed the same clicks.
+
+| Test input | Before the edit | After the edit |
+| --- | --- | --- |
+| Shoot into the top left corner | 1 goal in 1 attempt | 1 goal in 1 attempt |
+| Click outside the goal | 1 goal in **2 attempts** | **1 attempt** and an “AIM INSIDE” warning |
+| Shoot into the top right corner | Not tested | 2 goals in 2 attempts |
+
+[See the exact inputs and results](docs/verification.md#neon-nine). The GIF uses real MCP screenshots with captions and shortened waits. The agent read the scoreboard after each action, so it could tell a successful fix from a successful button click.
+
+## Quick start
+
+### 1. Try a draft without a Google account
+
+Install Git, [Node.js 22.14+](package.json), npm and desktop Google Chrome. Run the following in a terminal.
 
 ```sh
 git clone https://github.com/wasabimlgb/pillowfort-mcp.git
@@ -21,65 +41,78 @@ npm ci
 npm run demo
 ```
 
-The [demo](examples/demo.js) builds the server, calls two real MCP tools against a simulated game editor and checks that the draft stayed unsent. It needs no API key or generation credits.
+The [local demo](examples/demo.js) builds the server, lists a simulated project and drafts a double jump. Look for `Verified: no message sent.` It uses no Google account or generation credits. To skip the demo, replace the last command with `npm run build`.
 
-```text
-Local fixture · Projects: Moon Hopper
-Draft: Give the player one extra jump before landing.
-Verified: no message sent.
-```
+### 2. Connect one coding agent
 
-## How do I connect Codex to Pillowfort?
-
-After the demo, run this from the repository root in a POSIX shell. If you skipped the demo, run `npm run build` first.
+Start in **read-only mode**. For Codex, run these commands from the built repository in a POSIX shell.
 
 ```sh
 codex mcp add pillowfort -- node "$PWD/index.js" --read-only
 codex mcp get pillowfort
 ```
 
-Start a new Codex session and try this prompt.
-
-> Use pillowfort_open. Let me sign in to Google in the Chrome window. Once I am ready, call pillowfort_list_projects and show the visible game titles.
-
-The browser opens on first use. Sign in directly in Chrome. The [client guide](docs/clients.md) includes Claude Code, Google Antigravity, Cursor and Windows setup. This project has no official npm release.
-
-## What can an agent do with a Pillowfort game?
-
-Start with inspection. For editing and playtesting, remove `--read-only` from your client configuration and reconnect. Keep approval enabled for actions that change a project, spend credits or share content.
-
-| Goal | Example prompt | Relevant tools |
-| --- | --- | --- |
-| Review the current scene | “Take a screenshot and tell me if the controls obscure the score.” | `pillowfort_get_project`, `pillowfort_screenshot` |
-| Reproduce a jump bug | “Focus the game, press Space twice, then compare the before and after screenshots.” | `pillowfort_pointer`, `pillowfort_key`, `pillowfort_screenshot` |
-| Draft a fix | “Draft a double jump with a cooldown. Stop before sending.” | `pillowfort_edit_game` |
-| Check a submitted change | “Wait for generation. Report any error or uncertainty before starting a playtest.” | `pillowfort_wait_for_generation`, `pillowfort_play_game` |
-
-The [tool reference](docs/tools.md) covers project management, chat, assets, versions, gameplay and export. The [stdio test](tests/browser.test.js) checks 41 registered tool names including aliases. The [read-only test](tests/session.test.js) checks the 11 available in inspection mode.
-
-## Do I need a Chrome extension?
-
-No. The [default browser mode](src/browser/session.ts) uses a separate Chrome profile and remembers sign-in locally. To reuse an existing browser session, choose one of the optional connection modes below.
-
-| Flag | Behavior |
+| Client | Setup |
 | --- | --- |
-| default | Persistent, separate Chrome profile under ~/.pillowfort-mcp/chrome. One active process per profile. |
-| --extension | Share selected tabs through the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) in the default Chrome profile. |
-| --cdp | Attach to Chrome via built-in remote debugging. Enable it at chrome://inspect/#remote-debugging on supported Chrome versions and approve the prompt. This grants browser-wide access. |
-| --read-only | Combine with one browser mode to expose only 11 inspection and navigation tools. |
+| [Codex](docs/clients.md#codex) | Used for the live playtest above |
+| [Claude Code](docs/clients.md#claude-code) | Register a local server with `claude mcp add` |
+| [Google Antigravity](docs/clients.md#google-antigravity) | Use `agy mcp add` or the desktop JSON configuration |
+| [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) | Add a JSON entry under `mcpServers` |
+| [VS Code](docs/clients.md#vs-code) | Add a local stdio entry under `servers` |
 
-The browser starts on first tool use. Use pillowfort_tabs and pillowfort_switch_tab when multiple projects are open. Read the [safety notes](SECURITY.md) before enabling write access.
+Only Codex has been tested in a live game. On Windows, use an absolute script path as shown in the [client guide](docs/clients.md).
 
-## Does it send my game to a hosted service?
+### 3. Send your first prompt
 
-The MCP server runs on your machine. Live actions interact with Google. Your agent and its model may receive project text and screenshots. Read the [privacy and approval guide](SECURITY.md) before connecting a personal browser.
+Start a new agent session. Sign in directly in the Chrome window when it opens.
 
-## What has been tested?
+> Call `pillowfort_open` and wait for me to sign in. Then use `pillowfort_list_projects` to list the visible game titles. Leave my projects unchanged.
 
-The [verification log](docs/verification.md) separates local browser fixtures, isolated Chrome CDP and the public website from authenticated workflows. UI labels can change. A successful click does not prove a generation, export or publication completed. Check the resulting page.
+Seeing your game titles confirms the connection. If you see the public introduction instead, finish signing in to that Chrome profile and retry. **To play or edit**, remove `--read-only` from the client configuration and reconnect. Keep client approval enabled for writes.
 
-Run `npm test` for the local suite, `npm run test:pack` for an isolated package install or `npm run test:live -- --fresh` for a read-only public site check. See [CI runs](https://github.com/wasabimlgb/pillowfort-mcp/actions/workflows/ci.yml).
+## What can I ask my agent to do?
 
-## Help improve playtesting
+| Task | Try this prompt | Tools |
+| --- | --- | --- |
+| Inspect a scene | “Capture the current screen. Do any buttons cover the score?” | `pillowfort_screenshot` |
+| Create a game | “Draft a one-button lunar lander with three fuel cells. Show me the prompt before submitting.” | `pillowfort_create_game` |
+| Reproduce a bug | “Focus the game. Press Space twice before landing. Capture the player position after each press.” | `pillowfort_pointer`, `pillowfort_key` |
+| Fix and retest | “Draft a fix for the extra jump. After I approve, wait for the build, repeat the inputs and compare the results.” | `pillowfort_edit_game`, `pillowfort_wait_for_generation`, `pillowfort_restart_game` |
 
-Found a game interaction that fails? [Open an issue](https://github.com/wasabimlgb/pillowfort-mcp/issues/new) with the client, Chrome version, browser mode, tool name and expected behavior. Omit private project links, screenshots and login data. [Contributions](CONTRIBUTING.md) are welcome under the [MIT license](LICENSE).
+[Browse the tool reference](docs/tools.md) for project management, chat, assets, versions and exports. The server exposes [41 tool names including aliases](tests/browser.test.js) or [11 in read-only mode](tests/session.test.js).
+
+## FAQ
+
+### How does Pillowfort MCP differ from Playwright MCP?
+
+[Playwright MCP](https://github.com/microsoft/playwright-mcp) gives agents general browser controls. Pillowfort MCP uses [Playwright under the hood](src/browser/session.ts) and adds [game-specific operations](src/tools/workflows.ts). For example, one call can open a project by title. An agent can then read the game frame, replay inputs and compare the score without having to rediscover the editor controls each time.
+
+### Do I need a Chrome extension or an API key?
+
+No. The server needs no API key. The default mode launches a separate Chrome profile at `~/.pillowfort-mcp/chrome`. Use one active server per profile. Live projects require a Google account with Pillowfort access, and generation may consume credits.
+
+| To use… | Choose | Access |
+| --- | --- | --- |
+| A dedicated Chrome window | No extra flag | Sign in once in the separate profile |
+| Selected existing tabs | `--extension` | Choose tabs through the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) |
+| Your running Chrome session | `--cdp` | Enable remote debugging at `chrome://inspect/#remote-debugging` and approve the connection. This grants browser-wide access. |
+
+Use `pillowfort_tabs` and `pillowfort_switch_tab` to select the right project. Disable remote debugging when finished.
+
+### Can the agent change or publish my game?
+
+With write access, yes. [Create and edit tools](src/server.ts) draft by default. Submitting through those tools requires both `submit=true` and `confirm=true`. Generic mouse and keyboard actions can still trigger changes. Review the target, visibility and credit cost in your client. Live actions reach Google and your model may receive game text and screenshots. [Security and privacy](SECURITY.md)
+
+### Is this an official Google integration? Can I install it from npm?
+
+This is an independent [MIT-licensed](LICENSE) project. Use the [source installation](#quick-start). This repository has no official npm release. Check the source before running similarly named packages.
+
+### How do I verify a build?
+
+Run `npm test` for simulated browser tests and protocol checks, `npm run test:pack` for a local package install or `npm run test:live -- --fresh` for a public-site smoke test. The [verification log](docs/verification.md) explains what each check covers. If a request times out, inspect the page before resubmitting. A build indicator alone can be misleading.
+
+---
+
+<img align="left" src="assets/logo.png" width="64" alt="Pillowfort MCP mascot">
+
+**Found a playtest that fails?** [Report it](https://github.com/wasabimlgb/pillowfort-mcp/issues/new) with the client, Chrome version, browser mode and steps to reproduce. Leave out account details and private project links. [Contributing guide](CONTRIBUTING.md)
