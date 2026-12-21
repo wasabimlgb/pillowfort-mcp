@@ -9,13 +9,17 @@ import { home } from '../dist/ui.js'
 
 test('CDP attaches to a disposable Chrome and leaves it running on detach', async (t) => {
   const profile = await mkdtemp(join(tmpdir(), 'pillowfort-cdp-'))
-  t.after(() => rm(profile, { recursive: true, force: true, maxRetries: 5 }))
-  const context = await chromium.launchPersistentContext(profile, {
+  let context
+  // Windows locks files in the profile until the browser process exits.
+  t.after(async () => {
+    await context?.close()
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 })
+  })
+  context = await chromium.launchPersistentContext(profile, {
     channel: 'chrome',
     headless: true,
     args: ['--remote-debugging-port=0'],
   })
-  t.after(() => context.close())
   const page = context.pages()[0]
   await page.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '<h1>fixture</h1>' }))
   await page.goto(home)
