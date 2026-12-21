@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -18,14 +18,26 @@ try {
   for (const { path } of archive.files)
     assert.match(
       path,
-      /^(dist\/.*\.js|docs\/.*\.md|index\.js|package\.json|LICENSE|README(\.zh-CN)?\.md|SECURITY\.md)$/,
+      /^(dist\/.*\.js|docs\/.*\.md|index\.js|server\.json|package\.json|LICENSE|README(\.zh-CN)?\.md|SECURITY\.md)$/,
     )
   writeFileSync(join(dir, 'package.json'), '{"private":true}')
   npm(
     ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save', join(dir, archive.filename)],
     dir,
   )
-  const bin = join(dir, 'node_modules', 'pillowfort-mcp', 'index.js')
+  const root = join(dir, 'node_modules', 'pillowfort-mcp')
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+  const server = JSON.parse(readFileSync(join(root, 'server.json'), 'utf8'))
+  assert.equal(pkg.mcpName, server.name)
+  assert.equal(pkg.version, server.version)
+  assert.equal(server.packages.length, 1)
+  assert.deepEqual(server.packages[0], {
+    registryType: 'npm',
+    identifier: pkg.name,
+    version: pkg.version,
+    transport: { type: 'stdio' },
+  })
+  const bin = join(root, 'index.js')
   assert.equal(
     npm(['exec', '--offline', '--', 'pillowfort-mcp', '--version'], dir).trim(),
     archive.version,

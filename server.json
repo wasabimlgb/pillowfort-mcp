@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wasabimlgb/pillowfort-mcp",
+  "title": "Pillowfort MCP",
+  "description": "Unofficial Chrome tools for coding agents to build, playtest and edit Google Labs Pillowfort games.",
+  "repository": {
+    "url": "https://github.com/wasabimlgb/pillowfort-mcp",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "pillowfort-mcp",
+      "version": "2.0.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

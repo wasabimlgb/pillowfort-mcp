@@ -1,0 +1,44 @@
+name: Submit published npm version to MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main' && github.repository == 'wasabimlgb/pillowfort-mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public npm metadata against server.json
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          const manifest = JSON.parse(readFileSync('server.json', 'utf8'))
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+          assert.equal(manifest.name, 'io.github.wasabimlgb/pillowfort-mcp')
+          assert.equal(pkg.mcpName, manifest.name)
+          assert.equal(pkg.version, manifest.version)
+          assert.equal(manifest.packages[0].identifier, 'pillowfort-mcp')
+          assert.equal(manifest.packages[0].version, pkg.version)
+          const response = await fetch('https://registry.npmjs.org/pillowfort-mcp/'+encodeURIComponent(pkg.version))
+          assert.equal(response.status, 200)
+          const published = await response.json()
+          assert.equal(published.mcpName, manifest.name)
+          assert.equal(published.version, manifest.version)
+          JS
+      - name: Verify and install MCP Publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o publisher.tgz
+          echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  publisher.tgz' | sha256sum --check
+          tar xzf publisher.tgz mcp-publisher
+      - name: Validate and publish using GitHub OIDC
+        run: |
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json

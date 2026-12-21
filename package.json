@@ -1,7 +1,7 @@
 {
   "name": "pillowfort-mcp",
   "version": "2.0.0",
-  "description": "Local, unofficial Google Labs Pillowfort browser tools for MCP clients",
+  "description": "Unofficial Chrome tools for coding agents to build, playtest and edit Google Labs Pillowfort games.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -17,7 +17,13 @@
     "mcp",
     "pillowfort",
     "playwright",
-    "game-development"
+    "game-development",
+    "google-labs",
+    "mcp-server",
+    "playtesting",
+    "codex",
+    "claude-code",
+    "antigravity"
   ],
   "license": "MIT",
   "type": "module",
@@ -42,7 +48,8 @@
     "dist",
     "README.zh-CN.md",
     "SECURITY.md",
-    "docs"
+    "docs",
+    "server.json"
   ],
   "repository": {
     "type": "git",
@@ -51,5 +58,10 @@
   "homepage": "https://github.com/wasabimlgb/pillowfort-mcp#readme",
   "bugs": {
     "url": "https://github.com/wasabimlgb/pillowfort-mcp/issues"
+  },
+  "mcpName": "io.github.wasabimlgb/pillowfort-mcp",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
