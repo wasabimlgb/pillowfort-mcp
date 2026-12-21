@@ -1,8 +1,8 @@
 # Google Labs Pillowfort MCP Server
 
-[简体中文](README.zh-CN.md) · [Codex](docs/clients.md#codex) · [Claude Code](docs/clients.md#claude-code) · [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) · [Tool reference](docs/tools.md)
+[简体中文](README.zh-CN.md) · [Codex](docs/clients.md#codex) · [Claude Code](docs/clients.md#claude-code) · [Google Antigravity](docs/clients.md#google-antigravity) · [Cursor](docs/clients.md#cursor-and-other-stdio-clients-using-mcpservers) · [Tool reference](docs/tools.md)
 
-**Pillowfort MCP** connects coding agents to [Google Labs Pillowfort](https://labs.google.com/pillowfort/), Google's game creation tool. Ask your agent to inspect a project, playtest a jump, capture a screenshot or draft a change before spending generation credits.
+**Pillowfort MCP** connects Codex, Claude Code, Google Antigravity and other coding agents to [Google Labs Pillowfort](https://labs.google.com/pillowfort/), Google's game creation tool. Ask your agent to inspect a project, playtest a jump, capture a screenshot or draft a change before spending generation credits.
 
 This unofficial [Model Context Protocol server](src/server.ts) runs locally over stdio. It uses Playwright to operate the English Chrome interface. You can try the demo without a Google account. Live projects require Pillowfort access.
 
@@ -38,7 +38,7 @@ Start a new Codex session and try this prompt.
 
 > Use pillowfort_open. Let me sign in to Google in the Chrome window. Once I am ready, call pillowfort_list_projects and show the visible game titles.
 
-The browser opens on first use. Sign in directly in Chrome. The [client guide](docs/clients.md) includes Claude Code, Cursor and Windows setup. This project has no official npm release.
+The browser opens on first use. Sign in directly in Chrome. The [client guide](docs/clients.md) includes Claude Code, Google Antigravity, Cursor and Windows setup. This project has no official npm release.
 
 ## What can an agent do with a Pillowfort game?
 

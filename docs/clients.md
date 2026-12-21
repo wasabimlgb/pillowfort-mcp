@@ -15,6 +15,18 @@ codex mcp get pillowfort
 claude mcp add --transport stdio pillowfort -- node "$PWD/index.js" --read-only
 ```
 
+## Google Antigravity
+
+From the built repository root, register a local stdio server in the Antigravity CLI.
+
+```sh
+agy mcp add pillowfort -- node "$PWD/index.js" --read-only
+```
+
+Open `/mcp` in Antigravity CLI to check the connection. For the desktop app, merge the [JSON example below](#cursor-and-other-stdio-clients-using-mcpservers) into `~/.gemini/config/mcp_config.json` with the absolute path to this checkout. Choose one setup method to avoid duplicate entries.
+
+See [Google’s Antigravity MCP documentation](https://antigravity.google/docs/mcp/) for the global and workspace settings. This example follows the documented stdio interface and has not been tested in Antigravity.
+
 ## Cursor and other stdio clients using mcpServers
 
 Merge this entry into the existing MCP settings. Replace the script path. Some clients use a different top-level configuration key.

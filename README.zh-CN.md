@@ -1,6 +1,6 @@
 # Google Labs Pillowfort MCP 游戏开发服务器
 
-[English](README.md) · [客户端配置](docs/clients.md) · [工具清单](docs/tools.md)
+[English](README.md) · [Google Antigravity](docs/clients.md#google-antigravity) · [客户端配置](docs/clients.md) · [工具清单](docs/tools.md)
 
 这是非官方的本地 stdio MCP 服务，通过 Chrome 操作 Google Labs Pillowfort 的英文界面。需要 Node.js 22.14+、npm、桌面版 Chrome 和可访问 Pillowfort 的账号。尚未发布到 npm。
 
@@ -15,7 +15,7 @@ npm ci
 npm run demo
 ```
 
-## 如何接入 Codex、Claude Code 或 Cursor？
+## 如何接入 Codex、Claude Code、Google Antigravity 或 Cursor？
 
 在项目目录执行以下命令。已配置本地 index.js 的用户只需重新构建并新开会话。
 
@@ -24,7 +24,7 @@ npm run build
 codex mcp add pillowfort -- node "$PWD/index.js" --read-only
 ```
 
-上面的配置只允许查看。试玩和编辑需要移除 --read-only 并重新连接。[其他客户端配置](docs/clients.md)提供 Claude Code 和 Cursor 示例。
+上面的配置只允许查看。试玩和编辑需要移除 --read-only 并重新连接。[其他客户端配置](docs/clients.md)提供 Claude Code、Google Antigravity 和 Cursor 示例。
 
 首次让助手调用 pillowfort_open。在弹出的独立 Chrome 窗口登录，然后让助手读取项目。登录信息保存在 ~/.pillowfort-mcp/chrome，同一时间只运行一个使用此目录的服务。不要在聊天里提交密码或验证码。
 
