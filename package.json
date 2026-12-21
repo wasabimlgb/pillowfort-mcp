@@ -1,0 +1,55 @@
+{
+  "name": "pillowfort-mcp",
+  "version": "2.0.0",
+  "description": "Local, unofficial Google Labs Pillowfort browser tools for MCP clients",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "tsc",
+    "check": "tsc --noEmit && prettier --check src tests examples",
+    "test": "npm run build && node --test tests/*.test.js",
+    "test:live": "npm run build && node tests/live.js",
+    "test:pack": "node tests/package.js",
+    "prepack": "npm run build",
+    "demo": "npm run build && node examples/demo.js"
+  },
+  "keywords": [
+    "mcp",
+    "pillowfort",
+    "playwright",
+    "game-development"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "pillowfort-mcp": "index.js"
+  },
+  "files": [
+    "index.js",
+    "dist",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "docs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wasabimlgb/pillowfort-mcp.git"
+  },
+  "homepage": "https://github.com/wasabimlgb/pillowfort-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/wasabimlgb/pillowfort-mcp/issues"
+  }
+}
